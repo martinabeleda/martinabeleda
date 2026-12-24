@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import { jobs, links, projects } from "../data/site";
+
+const src = (logo: (typeof jobs)[number]["logo"]) =>
+  typeof logo === "string" ? logo : logo.src;
+---
+
+<Base
+  title="Martin Abeleda"
+  description="Machine learning and software engineer from Sydney, living in Vancouver. Career history and projects."
+>
+  <header>
+    <h1>Martin Abeleda</h1>
+    <p>
+      Machine learning and software engineer from Sydney, living in Vancouver.
+    </p>
+    <nav aria-label="Profiles">
+      {links.map((link) => <a href={link.url}>{link.label}</a>)}
+    </nav>
+  </header>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <ul class="projects">
+      {
+        projects.map((project) => (
+          <li>
+            <span class="logo">
+              <img src={src(project.logo)} alt="" width="36" height="36" />
+            </span>
+            <h3>
+              <a href={project.url}>{project.name}</a>
+            </h3>
+            <p>{project.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="career">
+    <h2 id="career">Career</h2>
+    <ol class="timeline">
+      {
+        jobs.map((job) => (
+          <li>
+            <span class="logo">
+              <img src={src(job.logo)} alt="" width="36" height="36" />
+            </span>
+            <h3>{job.company}</h3>
+            {job.roles.map((role) => (
+              <p class="role">
+                {role.title}
+                <span>{role.dates}</span>
+              </p>
+            ))}
+            <p>{job.summary}</p>
+            <p class="place">{job.place}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <p>
+      Bachelor of Mechatronic Engineering, First Class Honours<br />
+      The University of Sydney, 2018
+    </p>
+  </section>
+</Base>
