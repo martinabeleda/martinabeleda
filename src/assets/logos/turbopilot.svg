@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 31 162 162">
+  <title>Turbopilot</title>
+  <path d="M100 48 L168 48 A10 17 0 0 1 168 82 L166 82 Q159.05 82 162.6 98.7 A64 64 0 1 1 100 48 Z" fill="#CFC7B8" stroke="#0F172A" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse cx="168" cy="65" rx="5" ry="10" fill="#0F172A"/>
+  <circle cx="116" cy="134" r="31" fill="#0F172A"/>
+  <circle cx="116" cy="134" r="8" fill="#F4B37A"/>
+  <circle cx="82" cy="84" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="5"/>
+  <circle cx="86" cy="86" r="7" fill="#0F172A"/>
+  <path d="M68.25 78 A15 15 0 0 1 95.75 78 Z" fill="#CFC7B8" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="122" cy="80" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="5"/>
+  <circle cx="126" cy="82" r="7" fill="#0F172A"/>
+  <path d="M108.25 74 A15 15 0 0 1 135.75 74 Z" fill="#CFC7B8" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,162 @@
+---
+import { Image } from "astro:assets";
+import { profiles } from "../data/profiles";
+import { jobs, projects } from "../data/site";
+import Base from "../layouts/Base.astro";
+
+const sections = [
+  { id: "about", label: "About" },
+  { id: "career", label: "Career" },
+  { id: "projects", label: "Projects" },
+];
+---
+
+<Base
+  title="Martin Abeleda"
+  description="Machine learning engineer from Sydney, living in Vancouver. Career history and projects."
+>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="page">
+    <header class="intro">
+      <div>
+        <h1>Martin Abeleda</h1>
+        <p class="job-title">Machine Learning Engineer</p>
+        <p class="tagline">I build production ML systems and AI tools.</p>
+        <nav aria-label="Sections">
+          <ul>
+            {
+              sections.map(({ id, label }) => (
+                <li>
+                  <a href={`#${id}`}>{label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+      <ul class="profiles" aria-label="Profiles">
+        {
+          profiles.map((profile) => (
+            <li>
+              <a href={profile.url} aria-label={profile.label}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={profile.icon} />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <main id="content">
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <div class="about">
+          <p>
+            I'm a machine learning engineer from Sydney, living in Vancouver. I
+            work across the whole system: labelling data, training models, and
+            running them at scale.
+          </p>
+          <p>
+            I run <a href="https://turbopilot.ca">Turbopilot</a>, where I help
+            small businesses put AI to work. Before that I was a Staff Engineer
+            at Yelp, leading the team that kept bots out of its ads billing and
+            company metrics.
+          </p>
+          <p>Mostly I write Python and Scala, with Rust for fun.</p>
+        </div>
+      </section>
+
+      <section id="career" aria-labelledby="career-heading">
+        <h2 id="career-heading">Career</h2>
+        <ol class="cards timeline">
+          {
+            jobs.map((job) => (
+              <li class="card">
+                <span class="logo">
+                  <img src={job.logo} alt="" width="32" height="32" />
+                </span>
+                <div>
+                  <p class="dates">{job.dates}</p>
+                  <h3>
+                    <a href={job.url}>
+                      {job.title} · {job.company}
+                    </a>
+                  </h3>
+                  {job.earlierTitles?.map((title) => (
+                    <p class="earlier">{title}</p>
+                  ))}
+                  <p class="summary">{job.summary}</p>
+                  {job.tags && (
+                    <ul class="tags" aria-label="Technologies used">
+                      {job.tags.map((tag) => (
+                        <li>{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="education">
+          Bachelor of Mechatronic Engineering, First Class Honours<br />
+          The University of Sydney, 2018
+        </p>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul class="cards">
+          {
+            projects.map((project) => (
+              <li class="card project">
+                <Image src={project.image} alt="" width={600} loading="lazy" />
+                <div>
+                  <h3>
+                    <a href={project.url}>{project.name}</a>
+                  </h3>
+                  <p class="summary">{project.summary}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+  </div>
+</Base>
+
+<script>
+  // Mark the section being read in the side navigation.
+  const navLinks = [
+    ...document.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']"),
+  ];
+  const targets = navLinks.map((link) => document.querySelector(link.hash)!);
+
+  function markCurrent() {
+    const atEnd =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+    const reached = targets.findLastIndex(
+      (el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4,
+    );
+    const current = atEnd ? targets.length - 1 : Math.max(reached, 0);
+    navLinks.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  addEventListener("scroll", markCurrent, { passive: true });
+  addEventListener("resize", markCurrent);
+  markCurrent();
+
+  // Soft light on the paper that follows the pointer.
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    document.body.style.setProperty("--x", `${event.clientX}px`);
+    document.body.style.setProperty("--y", `${event.clientY}px`);
+  });
+</script>
